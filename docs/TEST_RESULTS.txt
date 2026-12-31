@@ -1,0 +1,22 @@
+PASS: 112 integration assertions; simulated native hooks, both load orders, standalone, menus' providers and Radar
+PASS: 22 DexNav input/render assertions; optional providers and menu return paths
+PASS: 10224 R31 cross-edition assertions; six load orders, both hook nestings, real entrypoints, stocks, SELECT and item-use
+PASS: 120 Itemfinder assertions (synthetic possession, activation, markers and Bag view cycle)
+PASS: 61 Itemfinder view assertions (synthetic geometry, markers, mode selection, counters)
+PASS: 236 MOVE7 TM/HM assertions (synthetic native Bag and Party fixtures)
+PASS: 1992 R32 grass and badge assertions (live predicate, clipping, palette/zoom matrix, glyph geometry)
+PASS: 47 R33 DexNav placement, default, reset and recovery assertions
+PASS: 84 R34 Old Rod pool, real hook and passive integration assertions
+PASS: 2179 R34 registered items, SELECT arbitration and native state assertions
+PASS: 716 R35 catalog, approved prices, trade slots, unlocks, payment, paging, ownership and collision assertions
+PASS: 135 R36 transport and R37 Safari gate/pass assertions
+PASS: 64 cross-edition assertions (synthetic, no Android rendering)
+PASS: 68 synthetic Hiker collision/gift assertions
+PASS: 781 Coin Case virtual reward assertions
+PASS: 897 Rocket merchant purchase, ledger, lifecycle and collision assertions
+PASS: 290 assertions; synthetic fixtures, not Android
+PASS: 234 rematch cooldown assertions including actual R32 marker queries; synthetic wall-clock, no Android
+PASS: 348 R38 one-time rematch assertions
+PASS: 1704 Complete all-on cross-edition assertions; both hook nestings, actual bundled runtime, stocks, SELECT, item-use
+PASS: 3643 Complete module switches, option namespace, migration, bridge and conflict assertions; all eight combinations
+Total: 23957 synthetic assertions.

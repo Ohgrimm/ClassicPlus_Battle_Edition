@@ -1,13 +1,16 @@
-# Changelog
+# Changelog — Battle Edition
 
-## Unreleased — 2026-12-22
+## Alpha 4 — 2026-12-31
 
-### Added
-- Public repository and initial project documentation.
-- Preliminary roadmap for discussion and validation.
+Public distribution of the latest existing runtime; no gameplay change from the
+exact standalone version previously used in Complete Beta 1. Added bilingual
+documentation, installable ZIP, SHA-256, test results and personalized license.
 
-### Changed
-- Consolidated the roadmap from R19 into seven tracked work packages (#2–#8).
-- Prioritized a read-only technical diagnostic before gameplay changes and recorded pending design decisions.
+- **Alpha 4:** Implement special one-time scientist/Dojo rematches with reward persistence and compatible R38 marker queries.
+- **Alpha 3 Fix 3:** Per-trainer real-time cooldown, default 24 hours, configurable; marker eligibility follows the same query.
+- **Alpha 3 Fix 2:** Restore normal wild-battle item use in Competitive.
+- **Alpha 3 Fix 1:** Restore read-only rematch marker API.
+- **Alpha 3:** Add DexNav settings and CUSTOM configuration integration.
+- **Alpha 2:** Battle presets, trainer leveling, rematches and verified League progression.
 
-No gameplay features or downloadable builds have been implemented or published as part of this initialization.
+Android validation remains pending. Historical GitHub changelog: [archive](docs/HISTORICAL_CHANGELOG.md).

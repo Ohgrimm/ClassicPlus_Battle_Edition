@@ -1,0 +1,124 @@
+# Classic Plus — Personal Use and Distribution License v1.0
+
+Effective: 2026-12-31  
+Maintainer: Ohgrimm — https://github.com/Ohgrimm
+
+This license applies to the Classic Plus original material released under it in
+the Exploration, Items, Battle and Complete Editions, **only to the extent the
+licensor holds or is authorized to license the relevant rights**. It does not
+revoke any earlier grant or limit any separate third-party license, nor does it
+restrict rights that cannot be excluded by applicable law.
+
+## English
+
+### Permissions
+- Download, install, run and make backup copies of official Classic Plus releases
+  free of charge, for personal, non-commercial use.
+- Read and modify the original mod code locally for personal, non-commercial use.
+- Share links to the official repositories and release downloads freely.
+- Report bugs, suggest improvements and propose patches to the official
+  maintainers, including through GitHub Issues and pull requests. Submission of
+  a contribution does not itself transfer its copyright. Contributions may be
+  accepted under terms agreed with their authors.
+- Show or discuss gameplay (including reviews, screenshots and videos) without
+  this license imposing a restriction on ordinary content creation. Third-party
+  rights still apply.
+
+### Conditions and reserved rights
+- Keep existing authorship credits, this license and applicable third-party
+  notices intact in copies of the mod.
+- Do not sell, rent, charge for access to, or otherwise commercially exploit the
+  Classic Plus mod or its original code without prior written permission from
+  the relevant rights holder.
+- Do not publish or redistribute modified builds or independently mirror official
+  downloadable builds without prior written permission. Share the official
+  download link instead. This does not limit viewing or forking a public GitHub
+  repository as permitted by GitHub's terms, or rights under another applicable
+  license (including earlier GPL grants).
+- Do not falsely represent unofficial versions as official or claim authorship
+  of someone else's work.
+
+### Third-party material and earlier releases
+This license grants no rights over Pokémon, Nintendo, Game Freak, The Pokémon
+Company, Gen1recomp, their names, trademarks, original game material, or other
+third-party components. Such rights remain with their respective owners and any
+applicable licenses remain in force. Classic Plus is an independent fan mod, not
+an official or endorsed release. No game ROM, executable, original game graphics,
+music, or save files are distributed with the mod.
+
+The previously published Exploration v1.0.2 was offered under GPL-3.0-only.
+Rights validly granted under that license remain available for the material
+and copies covered by it. This new notice does not purport to replace the GPL
+on material that must remain under it. The historical GPL text and source can
+be found at:
+https://github.com/Ohgrimm/ClassicPlus_Exploration_Edition/tree/3fab2d7a5cfbeaeb2f2e17b7aa046614bfce2b0d
+
+### Warranty and contact
+The mod is supplied as-is, without warranties to the extent allowed by law.
+Back up saves before installation and test experimental builds on copies.
+Nothing here excludes liability or statutory rights that cannot be excluded
+under applicable law. For licensing questions or permissions, contact the
+maintainer through the relevant official GitHub repository.
+
+All other rights in the licensor's own material are reserved. This is a
+source-available, non-commercial personal-use license, not an OSI-approved
+open-source license.
+
+---
+
+## Português (Brasil)
+
+### Permissões
+- Baixar, instalar, jogar e realizar cópias de segurança das versões oficiais
+  gratuitamente, para uso pessoal e não comercial.
+- Ler e modificar localmente o código original do mod, para uso pessoal e não
+  comercial.
+- Compartilhar livremente os links dos repositórios e downloads oficiais.
+- Relatar erros, sugerir melhorias e enviar propostas de correção aos
+  mantenedores oficiais, inclusive por Issues e pull requests. O envio de uma
+  contribuição não transfere automaticamente seus direitos autorais. A
+  incorporação de contribuições pode ser feita mediante termos acordados com
+  seus respectivos autores.
+- Mostrar ou comentar a experiência de jogo (inclusive em análises, capturas
+  de tela e vídeos), sem que esta licença restrinja a criação normal de
+  conteúdo. Permanecem aplicáveis os direitos de terceiros.
+
+### Condições e direitos reservados
+- Preserve os créditos de autoria, esta licença e os avisos aplicáveis de
+  terceiros nas cópias do mod.
+- Não venda, alugue, cobre pelo acesso ou explore comercialmente o mod
+  Classic Plus ou seu código original sem autorização prévia, por escrito,
+  do titular dos direitos pertinentes.
+- Não publique ou redistribua builds modificadas nem hospede cópias dos
+  downloads oficiais sem autorização prévia, por escrito. Compartilhe o link
+  oficial. Isso não impede visualizar ou criar forks de repositórios públicos
+  na forma dos termos do GitHub, nem limita direitos concedidos por outra
+  licença aplicável (inclusive concessões GPL anteriores).
+- Não apresente versões não oficiais como oficiais nem reivindique autoria
+  de trabalho alheio.
+
+### Material de terceiros e versões anteriores
+Esta licença não concede direitos sobre Pokémon, Nintendo, Game Freak, The
+Pokémon Company, Gen1recomp, seus nomes, marcas, materiais originais do jogo
+ou outros componentes de terceiros. Seus direitos e respectivas licenças
+continuam pertencendo aos respectivos titulares. Classic Plus é um mod
+independente de fã, sem vínculo oficial ou endosso. O mod não distribui ROM,
+executável do jogo, gráficos originais, música ou arquivos de save.
+
+A Exploration v1.0.2 anteriormente publicada foi oferecida sob GPL-3.0-only.
+As permissões validamente concedidas sob essa licença permanecem aplicáveis
+ao material e às cópias por ela abrangidos. O presente aviso não pretende
+substituir a GPL sobre material que deva permanecer sob seus termos.
+Texto e código históricos:
+https://github.com/Ohgrimm/ClassicPlus_Exploration_Edition/tree/3fab2d7a5cfbeaeb2f2e17b7aa046614bfce2b0d
+
+### Garantia e contato
+O mod é fornecido no estado em que se encontra, sem garantias, na extensão
+permitida pela legislação aplicável. Faça backup dos saves antes de instalar
+e teste builds experimentais em cópias. Nada aqui afasta responsabilidades ou
+direitos legais que não possam ser excluídos. Para autorização ou dúvidas
+sobre a licença, entre em contato pelo repositório oficial correspondente.
+
+Todos os demais direitos sobre o material próprio do licenciante ficam
+reservados. Trata-se de uma licença de código consultável para uso pessoal
+não comercial, não de uma licença open source aprovada pela OSI.

@@ -1,0 +1,13 @@
+{
+  "id": "classic_plus_battle",
+  "name": "Classic Plus - Battle Edition (Alpha 4)",
+  "version": "0.1.0-alpha.4",
+  "api": 3,
+  "entry": "main.lua",
+  "games": [
+    "red",
+    "blue",
+    "yellow"
+  ],
+  "priority": 40
+}
