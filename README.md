@@ -1,5 +1,17 @@
 # Classic Plus — Battle Edition
 
+**Nightly / experimental prerelease — v0.1.0-alpha.13-fix.2**
+
+[Download Android mod ZIP](dist/ClassicPlus_Battle_Edition_v0.1.0-alpha.13-fix.2.zip) · [Nightly notes](NIGHTLY.md)
+
+Android validation pending; 28 adapted synthetic test suites passed on combined project. Backup save. Install Complete OR individual modules, never both. No base ROM included. 
+
+---
+
+## Prior documentation (historical)
+
+# Classic Plus — Battle Edition
+
 **Alpha 4 · v0.1.0-alpha.4 · Public testing preview / Versão de testes**
 
 Independent, optional Classic Plus add-on for Gen1recomp (native API 3), targeting
