@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0-alpha.13-fix.7-preview.1-fix.11-compat",
+  "synthetic_assertions_passed": 361,
+  "previous_version": "0.1.0-alpha.13-fix.7-preview.1",
+  "identical_preexisting_fixture_failures": [
+    "test_battle.lua: expected 10 got 16",
+    "test_rematch_cooldown.lua: expected 10 got 15"
+  ],
+  "syntax": "pass",
+  "zip_crc": "pass",
+  "android": "pending",
+  "notes": "Actual runtime registry tested in synthetic mod host for Items/Complete; actual engine save loader not available."
+}

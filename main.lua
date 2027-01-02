@@ -313,7 +313,7 @@ return function(mod)
   mod,selected=cpProfileAttach(raw,"battle",{preset="custom",custom_badges="half",custom_items="heal",custom_style="set",custom_stats="progressive",custom_ai="progressive",custom_rematch="on",custom_fair_pp="finite",diagnostics="off"},{dexnavBattleSettingsV1=true})
   if selected=="original" then return end
   cpViola=selected=="viola"
-  local V = "0.1.0-alpha.13-fix.7-preview.1"
+  local V = "0.1.0-alpha.13-fix.7-preview.1-fix.11-compat"
   local activeGame, pending, lastHallEntry, championPending, hallBefore
   local active = setmetatable({}, {__mode="k"})
   local firstVictoryRecorded=setmetatable({}, {__mode="k"})
