@@ -1,0 +1,35 @@
+{
+  "status": "beta/alpha build published to main by author request; actual Android validation pending",
+  "engine_contract_checked": "gen1recomp v0.4.17 native APIs (PartyMenu, WorldAPI, OverworldController, Game input, Input, GamepadMap)",
+  "variant_checks": {
+    "Exploration runtime": {
+      "field_escape": 46,
+      "shortcut_controller_zoom_speed_moveset": 54,
+      "global_advanced_hub": 38,
+      "manual_itemfinder": 25,
+      "select_inspector": 87
+    },
+    "Complete integrated runtime": {
+      "field_escape": 46,
+      "shortcut_controller_zoom_speed_moveset": 54,
+      "global_advanced_hub": 38,
+      "manual_itemfinder": 25,
+      "select_inspector": 87
+    },
+    "Complete bundled Exploration source": {
+      "select_inspector": 87
+    }
+  },
+  "previous_checks_rerun": {
+    "Fix8 Bag avatar NG+": 79,
+    "Fix7 controllers": 81,
+    "Battle entrypoint": 13
+  },
+  "total_assertion_executions": 760,
+  "distinct_test_assertions": 423,
+  "syntax_checked": 7,
+  "android_tested": false,
+  "physical_bluetooth_tested": false,
+  "prior_historical_fixture_failure": "not counted",
+  "battle_runtime_version": "0.1.0-alpha.13-fix.7-preview.1"
+}

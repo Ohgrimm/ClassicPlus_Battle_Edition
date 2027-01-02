@@ -1,7 +1,7 @@
 {
   "id": "classic_plus_battle",
-  "name": "Classic Plus - Battle Edition (Alpha 4)",
-  "version": "0.1.0-alpha.4",
+  "name": "Classic Plus - Battle Edition (Fix 7 Preview 1)",
+  "version": "0.1.0-alpha.13-fix.7-preview.1",
   "api": 3,
   "entry": "main.lua",
   "games": [
@@ -9,5 +9,8 @@
     "blue",
     "yellow"
   ],
-  "priority": 40
+  "priority": 40,
+  "conflicts": [
+    "classic_plus_complete"
+  ]
 }

@@ -1,0 +1,157 @@
+[
+  {
+    "suite": "exp/tests/test_integration.lua",
+    "ok": true,
+    "output": "PASS: 112 integration assertions; simulated native hooks, both load orders, standalone, menus' providers and Radar\n"
+  },
+  {
+    "suite": "exp/tests/test_menu.lua",
+    "ok": true,
+    "output": "PASS: 30 DexNav input/render assertions; optional providers and menu return paths\n"
+  },
+  {
+    "suite": "exp/tests/test_r31_cross.lua",
+    "ok": true,
+    "output": "PASS: 10308 R31 cross-edition assertions; six load orders, both hook nestings, real entrypoints, stocks, SELECT and item-use\n"
+  },
+  {
+    "suite": "tests/test_itemfinder_gate.lua",
+    "ok": true,
+    "output": "PASS: 144 Itemfinder assertions (synthetic possession, activation, markers and Bag view cycle)\n"
+  },
+  {
+    "suite": "tests/test_itemfinder_views.lua",
+    "ok": true,
+    "output": "PASS: 61 Itemfinder view assertions (synthetic geometry, markers, mode selection, counters)\n"
+  },
+  {
+    "suite": "tests/test_move7_tm.lua",
+    "ok": true,
+    "output": "PASS: 268 MOVE7 TM/HM and live move details assertions (synthetic native Bag and Party fixtures)\n"
+  },
+  {
+    "suite": "tests/test_r32_grass_badges.lua",
+    "ok": true,
+    "output": "PASS: 1992 R32 grass and badge assertions (live predicate, clipping, palette/zoom matrix, glyph geometry)\n"
+  },
+  {
+    "suite": "tests/test_r33_dexnav_switch.lua",
+    "ok": true,
+    "output": "PASS: 49 R33 DexNav placement, default, reset and recovery assertions\n"
+  },
+  {
+    "suite": "tests/test_r34_fishing.lua",
+    "ok": true,
+    "output": "PASS: 122 R34 Old Rod pool, real hook and passive integration assertions\n"
+  },
+  {
+    "suite": "tests/test_r34_shortcuts.lua",
+    "ok": true,
+    "output": "PASS: 2179 R34 registered items, SELECT arbitration and native state assertions\n"
+  },
+  {
+    "suite": "tests/test_r35_catalog.lua",
+    "ok": true,
+    "output": "PASS: 716 R35 catalog, approved prices, trade slots, unlocks, payment, paging, ownership and collision assertions\n"
+  },
+  {
+    "suite": "tests/test_r36_r37.lua",
+    "ok": true,
+    "output": "PASS: 135 R36 transport and R37 Safari gate/pass assertions\n"
+  },
+  {
+    "suite": "tests/test_rematch_bridge.lua",
+    "ok": true,
+    "output": "PASS: 64 cross-edition assertions (synthetic, no Android rendering)\n"
+  },
+  {
+    "suite": "tests/test_r38_hotfix1_raw.lua",
+    "ok": true,
+    "output": "PASS: 24 raw gamepad shortcut assertions\n"
+  },
+  {
+    "suite": "tests/test_hm_cut_card.lua",
+    "ok": true,
+    "output": "PASS: 46 HM eligibility, party menu, persistent tree, save isolation and Trainer Card assertions\n"
+  },
+  {
+    "suite": "tests/test_beta3_progress.lua",
+    "ok": true,
+    "output": "PASS: 41 relocated fishing and FLASH rewards, safe runtime spawn, native SURF preservation assertions\n"
+  },
+  {
+    "suite": "tests/test_beta3_items.lua",
+    "ok": true,
+    "output": "PASS: 679 Items passives, all dungeon/interior escape and running speed assertions\n"
+  },
+  {
+    "suite": "tests/test_hiker_collision.lua",
+    "ok": true,
+    "output": "PASS: 68 synthetic Hiker collision/gift assertions\n"
+  },
+  {
+    "suite": "tests/test_coin_case.lua",
+    "ok": true,
+    "output": "PASS: 1098 Coin Case virtual reward assertions\n"
+  },
+  {
+    "suite": "tests/test_exp_share.lua",
+    "ok": true,
+    "output": "PASS: 2201 EXP.ALL full share, Lucky Boost, six-slot, and isolation assertions\n"
+  },
+  {
+    "suite": "tests/test_rocket_merchant.lua",
+    "ok": true,
+    "output": "PASS: 897 Rocket merchant purchase, ledger, lifecycle and collision assertions\n"
+  },
+  {
+    "suite": "tests/test_beta3_moves.lua",
+    "ok": true,
+    "output": "PASS: 314 move rebalance, native compatibility, 1/8 seed/toxic and ordinary poison assertions\n"
+  },
+  {
+    "suite": "tests/test_beta4.lua",
+    "ok": true,
+    "output": "PASS: 448 Beta 4\u20137 categories, chart, five conventional damage moves, machine compatibility, Sand Attack, tutors, field Poison, Focus Energy and trap assertions\n"
+  },
+  {
+    "suite": "tests/test_battle.lua",
+    "ok": true,
+    "output": "PASS: 295 assertions; synthetic fixtures, not Android\n"
+  },
+  {
+    "suite": "tests/test_battle_hud.lua",
+    "ok": true,
+    "output": "PASS: 24 capture XP, caught marker, XP progress and rendering gate assertions\n"
+  },
+  {
+    "suite": "tests/test_rematch_cooldown.lua",
+    "ok": true,
+    "output": "PASS: 268 rematch cooldown assertions including actual R32 marker queries; synthetic wall-clock, no Android\n"
+  },
+  {
+    "suite": "tests/test_special_rematches.lua",
+    "ok": true,
+    "output": "PASS: 348 R38 one-time rematch assertions\n"
+  },
+  {
+    "suite": "complete/test_complete.lua",
+    "ok": true,
+    "output": "PASS: 1718 Complete all-on cross-edition assertions; both hook nestings, actual bundled runtime, stocks, SELECT, item-use\nPASS: 3687 Complete module switches, option namespace, migration, bridge and conflict assertions; all eight combinations\nPASS: 8 Complete capture EXP and Lucky Boost end-to-end assertions\n"
+  },
+  {
+    "suite": "test_rewards.lua",
+    "ok": true,
+    "output": "PASS reward adapter red: 125 change matches\nPASS reward adapter blue: 125 change matches\nPASS reward adapter yellow: 130 change matches\nPASS reward adapter green: 125 change matches\nPASS 1134 reward adapter assertions (synthetic data, no Android)\n"
+  },
+  {
+    "suite": "test_profiles.lua",
+    "ok": true,
+    "output": "PASS 59 actual-entrypoint profile, conversion, passives and item-information checks\n"
+  },
+  {
+    "suite": "test_viola_rewards.lua",
+    "ok": true,
+    "output": "PASS Viola reward adapter red: 76 change matches\nPASS Viola reward adapter blue: 76 change matches\nPASS Viola reward adapter yellow: 80 change matches\nPASS Viola reward adapter green: 76 change matches\nPASS 740 reward adapter assertions (synthetic data, no Android)\n"
+  }
+]
