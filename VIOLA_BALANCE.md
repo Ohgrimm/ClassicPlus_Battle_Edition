@@ -1,5 +1,7 @@
 # Classic Plus — Viola profile (experimental)
 
+[Português do Brasil](VIOLA_BALANCE_PT-BR.md) · [Fix 5 support abilities](HOTFIX5_EN.md)
+
 All profile selection is in the mod manager settings. Restart the game fully
 after switching. Each edition independently offers ORIGINAL, OHGRIMM (default)
 and VIOLA. This is a nightly candidate, not a stable release. If an edition is
@@ -45,7 +47,7 @@ recognized; machines and balls keep their own pockets.
 | Running | Auto 1.5x template | hold B 1.5x |
 | Bicycle / Surf | 1.5x / 1.5x | 1.5x / 1x |
 
-Chansey must be conscious in sixth party slot. No healing on wild victories or
+Chansey must be conscious in party slots 4–6 (Fix 5 onward). No healing on wild victories or
 captures. Poké Flute auto wake and Repel auto-reuse retained. Bottle Cap and Gold
 direct use still maximize one/all DVs. Trade evolutions via Link Cord remain.
 
@@ -95,7 +97,7 @@ unverified points. Japanese variants not officially validated.
 
 ### Battle
 Custom preset: half badge boost, only HP/status healing items allowed, SET,
-progressive enemy stats and AI, finite enemy PP, 24h rematch. Keep existing
+progressive enemy stats and AI, finite enemy PP, 24h rematch. The separate No Badge Boost preset uses Balanced rules with badge stat bonuses disabled. Keep existing
 type-chart corrections. CP move values except these Viola adjustments:
 Cut 60, Night Shade 65, Dragon Rage 60, Sonic Boom 50, Seismic Toss 65,
 Psywave 60, Sand Attack 20, Lick 25, Leech Life 35, Absorb 30, Mega Drain 50,

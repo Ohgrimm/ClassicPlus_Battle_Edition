@@ -1,3 +1,17 @@
+# Hotfix 6 — 0.1.0-alpha.13-fix.6
+
+- Exploration: controle e atalhos em guia bilíngue, acessível antes do desbloqueio.
+- Battle: No Badge Boost (Balanced sem bônus de atributos de insígnias).
+- CP Items unchanged (Fix 5). 35/35 synthetic suites passed; Android pending.
+- [PT-BR](HOTFIX6_PT-BR.md) / [EN](HOTFIX6_EN.md)
+
+# Hotfix 5 — 0.1.0-alpha.13-fix.5 (experimental)
+
+- Correções de interface, atalhos, Bag e novos passivos configuráveis nas edições correspondentes.
+- UI, contextual shortcuts, inventory fixes and configurable party support in the corresponding modules.
+- [PT-BR](HOTFIX5_PT-BR.md) / [EN](HOTFIX5_EN.md)
+- 35/35 synthetic suites passed; Android pending.
+
 # Battle 0.1.0-alpha.13 — experimental
 
 Corresponds to Complete Beta 15. Carries Beta 11; aligns stale explicit damage category when known moves are retyped. Existing numeric balance, Ghost/Psychic, Dragon/Ghost category-by-type, Flash, TMs/HMs retained. No full physical/special or SpA/SpD split. Carries Beta 12; Dojo tutor adds compatible Fighting moves from native level-up and machine data, without duplicates; keeps existing unlock, elemental punches and post-League egg tutor. Existing capture heal/XP, trap, poison, rematches and HUD retained. No new move/species IDs or gender mechanic.

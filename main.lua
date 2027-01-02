@@ -96,7 +96,7 @@ return function(mod)
   mod,selected=cpProfileAttach(raw,"battle",{preset="custom",custom_badges="half",custom_items="heal",custom_style="set",custom_stats="progressive",custom_ai="progressive",custom_rematch="on",custom_fair_pp="finite",diagnostics="off"},{dexnavBattleSettingsV1=true})
   if selected=="original" then return end
   cpViola=selected=="viola"
-  local V = "0.1.0-alpha.11"
+  local V = "0.1.0-alpha.13-fix.6"
   local activeGame, pending, lastHallEntry, championPending, hallBefore
   local active = setmetatable({}, {__mode="k"})
   local firstVictoryRecorded=setmetatable({}, {__mode="k"})
@@ -126,7 +126,7 @@ return function(mod)
   end
   local rows = {
     {key="preset",label="RULESET",type="choice",default="competitive",
-      choices={{"CLASSIC","classic"},{"BALANCED","balanced"},{"COMPETITIVE","competitive"},{"CUSTOM","custom"}}},
+      choices={{"CLASSIC","classic"},{"BALANCED","balanced"},{"NO BADGE BOOST","no_badge_boost"},{"COMPETITIVE","competitive"},{"CUSTOM","custom"}}},
     {key="custom_badges",label="CUSTOM BADGES",type="choice",default="off",
       choices={{"ORIGINAL","full"},{"HALF","half"},{"OFF","off"}}},
     {key="custom_items",label="CUSTOM ITEMS",type="choice",default="none",
@@ -162,7 +162,7 @@ return function(mod)
     else fallback=t end
     return true
   end
-  local bridge={rows=function() return rows end,get=function(k)
+  local bridge={profile=selected,rows=function() return rows end,get=function(k)
     for _,r in ipairs(rows) do if r.key==k then return option(k,r.default) end end
   end,set=setOption}
   local function registerBridge(g)
@@ -172,6 +172,7 @@ return function(mod)
   local presets={
     classic={badges="full",items="all",style="native",stats="native",ai="native",rematch=true,pp="native"},
     balanced={badges="half",items="heal",style="native",stats="progressive",ai="progressive",rematch=true,pp="native"},
+    no_badge_boost={badges="off",items="heal",style="native",stats="progressive",ai="progressive",rematch=true,pp="native"},
     competitive={badges="off",items="none",style="set",stats="max",ai="progressive",rematch=true,pp="finite"}
   }
   local function config()
