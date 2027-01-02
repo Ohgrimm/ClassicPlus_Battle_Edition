@@ -1,5 +1,101 @@
+-- Profile switch is launcher/restart-only. Preference namespaces are separate;
+-- reward flags, native items, records, league counters and other progression are shared.
+local function cpProfileAttach(raw,edition,defaults,preferenceKeys)
+ local row={key="edition_profile",label="PROFILE (RESTART)",type="choice",default="ohgrimm",choices={{"ORIGINAL","original"},{"OHGRIMM","ohgrimm"},{"VIOLA","viola"}}}
+ local native=raw.options or {}
+ if type(native.define)=="function" then pcall(function()native:define({row})end) end
+ local ok,selected=pcall(function()return native:get(row.key)end)
+ if not ok or (selected~="original" and selected~="viola" and selected~="ohgrimm") then selected="ohgrimm" end
+ local function clone(t) local a={} for k,v in pairs(t or {})do a[k]=v end return a end
+ local prefix=selected=="viola" and "viola_" or ""
+ local actualDefaults={}
+ local opts={}
+ function opts:define(rows)
+  local out={row}
+  for _,r in ipairs(rows or {}) do
+   local x=clone(r);x.key=prefix..r.key
+   if selected=="viola" and defaults[r.key]~=nil then x.default=defaults[r.key] end
+   if r.visible_if and r.visible_if.key then x.visible_if=clone(r.visible_if);x.visible_if.key=prefix..r.visible_if.key end
+   actualDefaults[r.key]=x.default
+   out[#out+1]=x
+  end
+  if type(native.define)=="function" then return native:define(out) end
+ end
+ function opts:get(k)
+  if k==row.key then return selected end
+  local v
+  if type(native.get)=="function" then v=native:get(prefix..k) end
+  if v==nil and selected=="viola" then return actualDefaults[k] end
+  return v
+ end
+ if type(native.set)=="function" then function opts:set(k,v)if k==row.key then return native:set(k,v) end return native:set(prefix..k,v)end end
+ local save=raw.save
+ if selected=="viola" and save then
+  local original=save
+  save={
+   get=function(_,k,d)return original:get(preferenceKeys[k] and "viola."..k or k,d)end,
+   set=function(_,k,v)return original:set(preferenceKeys[k] and "viola."..k or k,v)end,
+  }
+ end
+ local mod=setmetatable({options=opts,save=save,cpEditionProfile=selected},{__index=raw})
+ if raw.exports then raw.exports.editionProfile=function()return selected end end
+ if selected=="original" then
+  -- Original suppresses the module entirely. Keep custom IDs available as inert
+  -- placeholders so a preexisting campaign can retain them.
+  opts:define({})
+  if edition=="items" and raw.content and raw.content.items and raw.content.item_effects then
+   local registry=raw.content.items
+   local effect="CP_ORIGINAL_RESERVED"
+   raw.content.item_effects:register(effect,{field=true,battle=false,needsTarget=false,use=function()return "failed",{"CP item: switch profile to use."}end})
+   for _,r in ipairs({{"LINK_CORD","LINK CORD"},{"BOTTLE_CAP","BOTTLE CAP"},{"GOLD_BOTTLE_CAP","GOLD B.CAP"}}) do
+    if not registry:get(r[1]) then registry:register(r[1],{id=r[1],name=r[2],price=0,effect=effect,needsTarget=false,tossable=false}) end
+   end
+  end
+  -- Explicit, irreversible conversion via launcher, only when requested.
+  if edition=="items" then
+   opts:define({{key="original_convert",label="CONVERT CP ITEMS (PERMANENT)",type="choice",default="off",choices={{"KEEP","off"},{"CONVERT","on"}}}})
+   local seen=setmetatable({},{__mode="k"})
+   local conversion={LINK_CORD={"RARE_CANDY",2},BOTTLE_CAP={"PP_UP",1},GOLD_BOTTLE_CAP={"RARE_CANDY",5}}
+   local function convert(g)
+    local s=g and g.save;if not s or seen[s] or opts:get("original_convert")~="on" then return end
+    seen[s]=true
+    local ok,Bag=pcall(require,"src.inventory.Bag");if not ok or not Bag then return end
+    -- One source unit per operation; never remove it before receiving compensation.
+    -- If native storage is full, keep the source untouched and retry on later reload.
+    for _,spec in ipairs({{s.inventory,Bag.add,Bag.remove},{s.pcItems,Bag.pcAdd,Bag.pcRemove}}) do
+     local inventory,add,remove=spec[1],spec[2],spec[3]
+     if type(inventory)=="table" and type(add)=="function" and type(remove)=="function" then
+      for _,src in ipairs({"LINK_CORD","BOTTLE_CAP","GOLD_BOTTLE_CAP"}) do
+       local r=conversion[src];local n=math.min(9999,math.floor(tonumber(inventory[src]) or 0))
+       if g.data and g.data.items and g.data.items[r[1]] then
+        for _=1,n do
+         local before=tonumber(inventory[src]) or 0;local dst=tonumber(inventory[r[1]]) or 0
+         local added,res=pcall(add,s,r[1],r[2],g.data)
+         if not added or (tonumber(inventory[r[1]]) or 0)~=dst+r[2] then break end
+         local removed=pcall(remove,s,src,1,g.data)
+         if not removed or (tonumber(inventory[src]) or 0)~=before-1 then
+          pcall(remove,s,r[1],r[2],g.data);break
+         end
+        end
+       end
+      end
+     end
+    end
+   end
+   if raw.events and raw.events.on then raw.events:on("game.ready",function(ev)convert(ev and ev.game)end) end
+   if raw.hooks and raw.hooks.wrap then raw.hooks:wrap("input.step",function(next,g,dt)convert(g);return next(g,dt)end)end
+  end
+ end
+ return mod,selected
+end
+
+local cpViola=false
 -- Classic Plus: original gameplay-rule add-on for Gen1Recomp. No bundled game data.
 return function(mod)
+  local raw=mod;local selected
+  mod,selected=cpProfileAttach(raw,"battle",{preset="custom",custom_badges="half",custom_items="heal",custom_style="set",custom_stats="progressive",custom_ai="progressive",custom_rematch="on",custom_fair_pp="finite",diagnostics="off"},{dexnavBattleSettingsV1=true})
+  if selected=="original" then return end
+  cpViola=selected=="viola"
   local V = "0.1.0-alpha.11"
   local activeGame, pending, lastHallEntry, championPending, hallBefore
   local active = setmetatable({}, {__mode="k"})
@@ -876,6 +972,7 @@ return function(mod)
     local effects=d.move_effects
     local base=effects and effects.ACCURACY_DOWN1_EFFECT
     if not entry or not base or type(base.run)~="function" then return end
+    if cpViola then entry.def.power=0;entry.def.category="status";entry.def.effect="ACCURACY_DOWN1_EFFECT";return end
     -- Native primary accuracy check means the two effects only run
     -- on a landed Flash. Use the engine stage helper so Mist, Substitute,
     -- and the ordinary -6/+6 limits are respected.
@@ -1034,6 +1131,12 @@ return function(mod)
     installPartialTrap(d)
     installSandAttack(d)
     installFlashBalance(d)
+    if cpViola then
+      local index=nativeMoveIndex(d)
+      for id,power in pairs({cut=60,nightshade=65,dragonrage=60,sonicboom=50,seismictoss=65,psywave=60,sandattack=20,lick=25,leechlife=35,absorb=30,megadrain=50,twineedle=30,bind=20,wrap=20,firespin=20,clamp=20,razorwind=75}) do
+        if index[id] and (tonumber(index[id].def.power) or 0)>0 then index[id].def.power=power end
+      end
+    end
     local charizard=d.pokemon.CHARIZARD
     if charizard and type(charizard.tmhm)=="table" and d.moves.FLY then
       local found=false;for _,id in ipairs(charizard.tmhm) do if id=="FLY" then found=true;break end end
@@ -1846,9 +1949,9 @@ return function(mod)
     if b and b.kind=="wild" and trapBattle(b) and b.enemy and (mon==b.enemy.mon or mon==b.enemy) then
       local t=liveTrap(b,b.enemy)
       local rate=ctx.rateOverride or (def and def.catchRate)
-      local factor=(t and t.source==b.player) and 1.5 or 1
+      local factor=(t and t.source==b.player) and (cpViola and 1.25 or 1.5) or 1
       local status=b.enemy.mon and b.enemy.mon.status
-      if status=="PSN" or status=="TOX" or status=="TOXIC" then factor=factor*1.25 end
+      if status=="PSN" or status=="TOX" or status=="TOXIC" then if cpViola then factor=math.max(factor,1.15) else factor=factor*1.25 end end
       if factor>1 and type(rate)=="number" then
         local c=copied(ctx);c.rateOverride=math.min(255,math.floor(rate*factor))
         return next(ball,mon,def,c)

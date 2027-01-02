@@ -1,1 +1,1 @@
-ec7fe2ae4ddb0ef70ee80b3a795805515502e33fb16b5b4c5c48f53218dec8fb  ClassicPlus_Battle_Edition_v0.1.0-alpha.4.zip
+deaae76f12a5d9edc5663780fdff5ec2a36526a6f2865b609e14f7ed4c3081e5  ClassicPlus_Battle_Edition_v0.1.0-alpha.13-fix.4.zip
