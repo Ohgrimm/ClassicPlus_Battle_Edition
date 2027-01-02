@@ -91,12 +91,229 @@ end
 
 local cpViola=false
 -- Classic Plus: original gameplay-rule add-on for Gen1Recomp. No bundled game data.
+-- CP challenge controller: original, opt-in, non-destructive per-campaign rules.
+local function cpNuzlocke(mod)
+  local api={}
+  local key="cpNuzlockeV1"
+  local defaults={first=true,fallen=true,nickname=true,dupes=true,level=false,shiny=false,items=false,legendary=false,wipe=false,lock=false}
+  local settings={
+    {"first","FIRST ENCOUNTER","Only the first eligible wild encounter on a native map ID can be caught. Fleeing or defeating it consumes the chance."},
+    {"fallen","FAINT = MEMORIAL","Record each player faint permanently. Never delete a creature or change its HP. Known fallen members used again invalidate the run."},
+    {"nickname","NICKNAMES","Record an unnamed capture; use the existing party nickname editor to personalize it."},
+    {"dupes","DUPES CLAUSE","Owned species and their evolutionary family do not consume the first encounter; catching duplicates is blocked."},
+    {"level","LEVEL CAP","Audit the configured maximum level when a member enters battle. Does not alter XP."},
+    {"shiny","SHINY CLAUSE","Recognized shiny wild encounters are exempt from route and duplicate restrictions."},
+    {"items","NO BATTLE ITEMS","Block non-ball item use in ordinary trainer and wild battles."},
+    {"legendary","NO LEGENDARIES","Block identified legendary wild captures."},
+    {"wipe","WIPE = GAME OVER","Mark the challenge failed when an ordinary battle ends in defeat; the native save is retained."},
+    {"lock","LOCK RULES","Lock configuration after the first tracked battle. Lock lasts for this challenge; no save is erased."}
+  }
+  local legend={ARTICUNO=true,ZAPDOS=true,MOLTRES=true,MEWTWO=true,MEW=true}
+  local function new() return {mode="off",rules={},cap=15,areas={},owned={},memorial={},violations={},started=false,failed=false} end
+  local function copy(v)
+    if type(v)~="table" then return v end
+    local t={};for k,x in pairs(v) do t[k]=copy(x) end;return t
+  end
+  local function read()
+    if not mod.save or not mod.save.get then return new() end
+    local ok,s=pcall(function()return mod.save:get(key,nil)end)
+    if not ok or type(s)~="table" then return new() end
+    local d=new();for k in pairs(d) do if type(s[k])==type(d[k]) then d[k]=copy(s[k]) end end
+    return d
+  end
+  local function write(s)
+    if not mod.save or not mod.save.set then return false end
+    local ok,result=pcall(function()return mod.save:set(key,s)end)
+    return ok and result~=false
+  end
+  local function enabled(s,k) return s.mode~="off" and s.rules[k]==true end
+  local function locked(s) return s.started and s.rules.lock==true end
+  local function addViolation(s,reason)
+    s.violations[#s.violations+1]=reason
+    if #s.violations>200 then table.remove(s.violations,1) end
+  end
+  local function applyPreset(s,mode)
+    s.mode=mode
+    if mode=="classic" or mode=="hardcore" then
+      s.rules=copy(defaults)
+      if mode=="hardcore" then s.rules.level=true;s.rules.items=true;s.rules.wipe=true;s.rules.legendary=true end
+    elseif mode=="custom" and next(s.rules)==nil then s.rules=copy(defaults) end
+  end
+  local rows={
+    {key="mode",label="NUZLOCKE MODE",choices={{"OFF","off"},{"CLASSIC","classic"},{"HARDCORE","hardcore"},{"CUSTOM","custom"}},help="Choose a preset or CUSTOM. All individual rules can be changed before the challenge is locked."},
+    {key="status",label="RUN STATUS",help="READY: waits for a real battle. ACTIVE: recording. FAILED: wipe or a known fallen member was reused. LOCKED: rules cannot change."},
+    {key="area",label="CURRENT AREA",help="OPEN: first eligible encounter still available. USED: encounter consumed. CAUGHT: eligible capture recorded."},
+    {key="memorial",label="MEMORIAL",help="Number of recorded player faints. Native creatures and save data are never deleted."},
+    {key="violations",label="VIOLATIONS",help="Number of recorded rule violations. Does not rewind or modify native progress."}
+  }
+  for _,r in ipairs(settings) do rows[#rows+1]={key=r[1],label=r[2],choices={{"OFF","off"},{"ON","on"}},help=r[3]} end
+  local caps={};for n=5,100 do caps[#caps+1]={tostring(n),tostring(n)} end
+  rows[#rows+1]={key="cap",label="CAP LEVEL",choices=caps,help="Manually choose the cap for your current campaign stage (5-100)."}
+  local game, battles, fallenSession=nil,setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"})
+  local function area(g,b)
+    local origin=b and b.checkpointOrigin
+    local map=origin and origin.map or (g and g.overworld and g.overworld.map and g.overworld.map.id)
+    return type(map)=="string" and map or nil
+  end
+  local function status(s,g)
+    local a=area(g);local entry=a and s.areas[a]
+    return {mode=s.mode,started=s.started,locked=locked(s),failed=s.failed,fallen=#s.memorial,
+      violations=#s.violations,area=a,areaStatus=entry and (entry.caught and "CAUGHT" or "USED") or (a and "OPEN" or "UNKNOWN")}
+  end
+  function api.rows()return rows end
+  function api.get(k)
+    local s=read()
+    if k=="mode" then return s.mode end
+    if k=="status" then return s.failed and "FAILED" or (s.mode=="off" and "OFF" or (locked(s) and "LOCKED" or (s.started and "ACTIVE" or "READY"))) end
+    if k=="area" then return status(s,game).areaStatus end
+    if k=="memorial" then return tostring(#s.memorial) end
+    if k=="violations" then return tostring(#s.violations) end
+    if k=="cap" then return tostring(s.cap) end
+    return s.rules[k] and "on" or "off"
+  end
+  function api.set(k,v)
+    local s=read();if locked(s) then return false end
+    local valid=false;for _,r in ipairs(rows) do if r.key==k then for _,c in ipairs(r.choices or {}) do if c[2]==v then valid=true end end end end
+    if not valid then return false end
+    if k=="mode" then applyPreset(s,v)
+    elseif k=="cap" then s.cap=tonumber(v);if s.mode~="off" then s.mode="custom" end
+    else s.rules[k]=v=="on";if s.mode~="off" then s.mode="custom" end end
+    return write(s)
+  end
+  function api.status(g)return status(read(),g or game) end
+  function api.ledger()return read() end
+  function api.resetRuntime() game=nil;battles=setmetatable({},{__mode="k"});fallenSession=setmetatable({},{__mode="k"}) end
+  function api.attach(g)game=g end
+  local function ordinary(b) return type(b)=="table" and (b.kind=="trainer" or b.kind=="wild") and not b.demo and not b.safari end
+  local function mons(g)
+    local out={};local s=g and g.save
+    local function add(t)for _,m in ipairs(t or {}) do if type(m)=="table" and m.species then out[m]=true end end end
+    if s then add(s.party);add(s.box);for _,b in pairs(s.boxes or {}) do if type(b)=="table" then add(b) end end end
+    return out
+  end
+  local function markOwned(s,g)
+    for m in pairs(mons(g)) do if type(m.species)=="string" then s.owned[m.species]=true end end
+  end
+  local function related(g,a,z)
+    if a==z then return true end
+    local defs=g and g.data and g.data.pokemon
+    if type(defs)~="table" then return false end
+    local seen={[a]=true};local changed=true
+    while changed do changed=false
+      for id,def in pairs(defs) do if type(def)=="table" then for _,ev in ipairs(def.evolutions or {}) do
+        local to=ev.species
+        if type(to)=="string" and (seen[id] or seen[to]) then
+          if not seen[id] or not seen[to] then changed=true;seen[id]=true;seen[to]=true end
+        end
+      end end end
+    end
+    return seen[z]==true
+  end
+  local function duplicate(s,g,m)
+    if not m or type(m.species)~="string" then return false end
+    for id in pairs(s.owned) do if related(g,id,m.species) then return true end end
+    return false
+  end
+  local function shiny(m)
+    if not m then return false end
+    if m.shiny==true or m.isShiny==true then return true end
+    local d=m.dvs
+    return type(d)=="table" and d.defense==10 and d.speed==10 and d.special==10
+      and ({[2]=true,[3]=true,[6]=true,[7]=true,[10]=true,[11]=true,[14]=true,[15]=true})[d.attack]==true
+  end
+  local function legendary(g,m)
+    local id=m and m.species;local def=id and g and g.data and g.data.pokemon and g.data.pokemon[id]
+    return (id and legend[id]==true) or (def and def.legendary==true) or false
+  end
+  local function stable(m)
+    -- A native unique identity is required for durable enforcement. Do not
+    -- mistake same species/DVs or a party index for an individual identity.
+    local id=m and (m.uid or m.uuid or m.uniqueId)
+    if type(id)=="string" or type(id)=="number" then return tostring(id) end
+  end
+  local function isFallen(s,m)
+    if not m then return false end
+    if fallenSession[m] then return true end
+    local id=stable(m)
+    if id then for _,r in ipairs(s.memorial) do if r.uid==id then return true end end end
+    return false
+  end
+  local function auditMember(s,b)
+    local m=b and b.player and b.player.mon;if not m then return end
+    if enabled(s,"fallen") and isFallen(s,m) and (m.hp or 0)>0 then
+      s.failed=true;addViolation(s,"MEMORIAL MEMBER USED: "..tostring(m.species))
+    end
+    if enabled(s,"nickname") and (type(m.nickname)~="string" or m.nickname=="" or m.nickname==m.species) then addViolation(s,"NICKNAME REQUIRED: "..tostring(m.species)) end
+    if enabled(s,"level") and type(m.level)=="number" and m.level>s.cap then addViolation(s,"LEVEL CAP: "..tostring(m.species).." "..m.level.."/"..s.cap) end
+  end
+  function api.begin(b)
+    if not ordinary(b) or battles[b] then return end
+    local s=read();if s.mode=="off" then return end
+    local g=b.game or game;game=g;s.started=true;markOwned(s,g);auditMember(s,b)
+    local info={area=area(g,b),allowed=true};battles[b]=info
+    local m=b.kind=="wild" and b.enemy and b.enemy.mon
+    if m and info.area then
+      local exception=enabled(s,"shiny") and shiny(m)
+      if enabled(s,"legendary") and legendary(g,m) then info.allowed=false;info.reason="LEGENDARY BLOCKED"
+      elseif exception then info.exempt=true
+      elseif enabled(s,"dupes") and duplicate(s,g,m) then info.allowed=false;info.reason="DUPLICATE BLOCKED"
+      elseif enabled(s,"first") and s.areas[info.area] then info.allowed=false;info.reason="AREA ALREADY USED"
+      else
+        if enabled(s,"first") then s.areas[info.area]={species=m.species,caught=false} end
+      end
+      info.species=m.species
+    end
+    if not write(s) then battles[b]=nil end -- fail open when persistence is unavailable
+  end
+  function api.item(b,id,target)
+    local s=read();if s.mode=="off" then return true end
+    if id=="REVIVE" or id=="MAX_REVIVE" then
+      if enabled(s,"fallen") and type(target)=="table" and isFallen(s,target.mon or target) then return false,"MEMORIAL: REVIVE BLOCKED" end
+    end
+    if not ordinary(b) then return true end
+    local ball=id=="POKE_BALL" or id=="GREAT_BALL" or id=="ULTRA_BALL" or id=="MASTER_BALL" or id=="SAFARI_BALL"
+    if ball and b.kind=="wild" then local info=battles[b];if info and not info.allowed then return false,info.reason end
+    elseif enabled(s,"items") then return false,"NUZLOCKE: ITEMS BLOCKED" end
+    return true
+  end
+  function api.caught(ev)
+    local b=ev and ev.battle;local m=ev and ev.mon
+    if not m or not ordinary(b) then return end
+    local s=read();if s.mode=="off" then return end
+    local info=battles[b]
+    if info then
+      if not info.allowed then addViolation(s,info.reason..": CAPTURE") end
+      if info.allowed and not info.exempt and info.area and s.areas[info.area] then s.areas[info.area].caught=true end
+    end
+    if type(m.species)=="string" then s.owned[m.species]=true end
+    write(s)
+  end
+  function api.fainted(ev)
+    local b=ev and ev.battle;local battler=ev and ev.battler;local m=battler and battler.mon
+    if not ordinary(b) or battler~=b.player or not m then return end
+    local s=read();if not enabled(s,"fallen") or isFallen(s,m) then return end
+    s.memorial[#s.memorial+1]={species=m.species or "UNKNOWN",nickname=m.nickname or "",level=m.level or 0,uid=stable(m),area=area(b.game or game,b)}
+    if write(s) then fallenSession[m]=true end
+  end
+  function api.switched(b)
+    if not ordinary(b) or not battles[b] then return end
+    local s=read();if s.mode~="off" then auditMember(s,b);write(s) end
+  end
+  function api.finish(ev)
+    local b=ev and ev.battle;if not ordinary(b) then return end
+    local s=read()
+    if enabled(s,"wipe") and (ev.result=="loss" or ev.result=="lose" or ev.result=="defeat") then s.failed=true;addViolation(s,"TEAM WIPE");write(s) end
+    battles[b]=nil
+  end
+  return api
+end
+
 return function(mod)
   local raw=mod;local selected
   mod,selected=cpProfileAttach(raw,"battle",{preset="custom",custom_badges="half",custom_items="heal",custom_style="set",custom_stats="progressive",custom_ai="progressive",custom_rematch="on",custom_fair_pp="finite",diagnostics="off"},{dexnavBattleSettingsV1=true})
   if selected=="original" then return end
   cpViola=selected=="viola"
-  local V = "0.1.0-alpha.13-fix.6"
+  local V = "0.1.0-alpha.13-fix.7-preview.1"
   local activeGame, pending, lastHallEntry, championPending, hallBefore
   local active = setmetatable({}, {__mode="k"})
   local firstVictoryRecorded=setmetatable({}, {__mode="k"})
@@ -147,7 +364,8 @@ return function(mod)
     {key="catch_exp",label="XP ON CAPTURE",type="choice",default="on",choices={{"ON","on"},{"OFF","off"}}},
     {key="caught_marker",label="CAUGHT MARKER",type="choice",default="on",choices={{"ON","on"},{"OFF","off"}}},
     {key="xp_bar",label="BATTLE XP BAR",type="choice",default="on",choices={{"ON","on"},{"OFF","off"}}},
-    {key="diagnostics",label="DIAGNOSTICS",type="choice",default="on",choices={{"ON","on"},{"OFF","off"}}}
+    {key="diagnostics",label="DIAGNOSTICS",type="choice",default="on",choices={{"ON","on"},{"OFF","off"}}},
+    {key="nuz_new_game",label="NUZLOCKE (NEW GAME)",type="choice",default="off",choices={{"OFF","off"},{"CLASSIC","classic"},{"HARDCORE","hardcore"},{"CUSTOM","custom"}}}
   }
   for _,row in ipairs(rows) do if row.key:find("^custom_") then row.visible_if={key="preset",equals="custom"} end end
   local function setOption(k,v)
@@ -162,12 +380,13 @@ return function(mod)
     else fallback=t end
     return true
   end
-  local bridge={profile=selected,rows=function() return rows end,get=function(k)
+  local nuz=cpNuzlocke(mod)
+  local bridge={profile=selected,nuzlocke=nuz,rows=function() return rows end,get=function(k)
     for _,r in ipairs(rows) do if r.key==k then return option(k,r.default) end end
   end,set=setOption}
   local function registerBridge(g)
     if not g then return end
-    activeGame=g;g.cpEditionBridgeV1=g.cpEditionBridgeV1 or {};g.cpEditionBridgeV1.battle=bridge
+    activeGame=g;nuz.attach(g);g.cpEditionBridgeV1=g.cpEditionBridgeV1 or {};g.cpEditionBridgeV1.battle=bridge
   end
   local presets={
     classic={badges="full",items="all",style="native",stats="native",ai="native",rematch=true,pp="native"},
@@ -1845,9 +2064,14 @@ return function(mod)
   end
   register("events","game.ready",function(ev) registerBridge(ev and ev.game);installMoveBalance(ev and ev.game);installFieldPoison(ev and ev.game);log("ready") end)
   register("hooks","input.step",function(next,g,dt) registerBridge(g);installMoveBalance(g);installFieldPoison(g);ensureEggTutor(g);return next(g,dt) end)
-  register("events","save.loaded",function() active=setmetatable({}, {__mode="k"}); pending=nil; lastHallEntry=nil; championPending=nil; hallBefore=nil end)
-  register("events","save.created",function() active=setmetatable({}, {__mode="k"}); pending=nil; lastHallEntry=nil; championPending=nil; hallBefore=nil end)
+  register("events","save.loaded",function() nuz.resetRuntime();active=setmetatable({}, {__mode="k"}); pending=nil; lastHallEntry=nil; championPending=nil; hallBefore=nil end)
+  register("events","save.created",function() nuz.resetRuntime();local seed=nativeOption("nuz_new_game","off");if seed~="off" then nuz.set("mode",seed) end;active=setmetatable({}, {__mode="k"}); pending=nil; lastHallEntry=nil; championPending=nil; hallBefore=nil end)
   register("events","battle.started",begin)
+  register("events","battle.started",function(ev) nuz.begin(ev and ev.battle) end)
+  register("events","battle.fainted",nuz.fainted)
+  register("events","battle.battler_switched",function(ev) nuz.switched(ev and ev.battle) end)
+  register("events","pokemon.caught",nuz.caught)
+  register("events","battle.ended",nuz.finish)
   -- Native capture award uses the SAME awardExp path as a KO, before
   -- adding the caught Pokémon. Keep Safari/demo/link out: no combatant.
   -- The native event is emitted after storing the exact same mon in the
@@ -1976,6 +2200,8 @@ return function(mod)
     return copy
   end)
   register("hooks","item.use",function(next,g,b,id,target,list,moveIndex,picker)
+    local ok,why=nuz.item(b,itemId(id),target)
+    if not ok then notify(g,why);return nil end
     if b and id=="POKE_DOLL" and liveTrap(b,b.player) then notify(g,"YOUR POKEMON IS TRAPPED!");return end
     if not eligibleBattle(b) or permits(battleConfig(b),id,b) then return next() end
     -- Do not invoke vanilla use: no consumption, healing, or spent turn.
@@ -2036,6 +2262,7 @@ return function(mod)
   end)
   if mod.exports then
     mod.exports.apiVersion=1
+    mod.exports.nuzlocke=nuz
     mod.exports.leagueWins=function() return moduleState() end
     mod.exports.status=function() local c=config(); local b,w,q=progress(activeGame); return {preset=c.preset,badges=b,wins=w,progress=q,capabilities=copied(capabilities)} end
     mod.exports.postgameEligible=function() return moduleState()>=10 end

@@ -1,7 +1,7 @@
 {
   "id": "classic_plus_battle",
-  "name": "Classic Plus - Battle Edition (Fix 6)",
-  "version": "0.1.0-alpha.13-fix.6",
+  "name": "Classic Plus - Battle Edition (Fix 7 Preview 1)",
+  "version": "0.1.0-alpha.13-fix.7-preview.1",
   "api": 3,
   "entry": "main.lua",
   "games": [

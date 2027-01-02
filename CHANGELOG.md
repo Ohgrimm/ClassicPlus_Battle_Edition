@@ -1,3 +1,8 @@
+# Fix 7 Preview 1 — experimental
+
+- Configurable Nuzlocke, player profile, original avatar sheets, and developer NG+ preparation according to installed modules. See HOTFIX7_EN.md / HOTFIX7_PT-BR.md for scope and limitations.
+- No Android validation; existing Fix 6 retains its published status.
+
 # Hotfix 6 — 0.1.0-alpha.13-fix.6
 
 - Exploration: controle e atalhos em guia bilíngue, acessível antes do desbloqueio.
